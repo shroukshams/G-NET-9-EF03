@@ -1,10 +1,16 @@
-﻿namespace ConsoleApp1
+﻿using ConsoleApp1.Models;
+
+namespace ConsoleApp1
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            using (var context = new ApplicationDbContext())
+            {
+                context.Database.EnsureCreated();
+                context.SaveChanges();
+            }
         }
     }
 }
